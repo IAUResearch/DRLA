@@ -1,0 +1,7 @@
+# Versions used for the analyses and the smoke test of this release (Python 3.13.18)
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+matplotlib==3.11.2
+openpyxl==3.1.5
+torch==2.15.0

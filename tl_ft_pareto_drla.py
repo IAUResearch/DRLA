@@ -1,5 +1,5 @@
 """
-TL-FT-Pareto-DRLA: preference-steerable, fault-tolerant deep reinforcement learning
+FT-Pareto-DRLA: preference-steerable, fault-tolerant deep reinforcement learning
 for multi-objective microservice placement in Hybrid Fog/Cloud environments.
 
 This module contains the complete simulator and method:
@@ -1236,7 +1236,7 @@ PLOT_LABELS = {
     "proposed": PROPOSED_PLOT_LABEL,
     "Proposed work": PROPOSED_PLOT_LABEL,
     "EXT-HyperDQN": PROPOSED_PLOT_LABEL,
-    "TL-FT-Pareto-DRLA": PROPOSED_PLOT_LABEL,
+    "FT-Pareto-DRLA": PROPOSED_PLOT_LABEL,
     "no_tl": "No-TL",
     "fixed_weight": "Fixed-weight DQN",
     "no_failure_mask": "No failure mask",
@@ -7133,7 +7133,7 @@ def _agent_from_best_checkpoint(
 ) -> FTHyperDQNAgent:
     if not path.exists():
         raise FileNotFoundError(f"Required completed checkpoint missing: {path}")
-    state = torch.load(path, map_location="cpu")
+    state = _torch_load_training_checkpoint(path)
     return _agent_for_state(spec, config, state, use_gnn=use_gnn, fixed_preference=fixed_preference)
 
 
@@ -7879,7 +7879,7 @@ V2_ABLATIONS: Dict[str, MethodV2Options] = {
 #       for the top-k actions under Q_p the exact immediate vector reward is
 #       computed on a copy of the current state and combined with the learned
 #       value of the successor:  score(a) = p.r(s,a) + gamma * max_a' Q_p(s',a').
-#       This is one exact Bellman backup on top of the learned critic (policy
+#       Only the immediate reward is exact; the continuation is the learned (policy
 #       improvement).  NO future failure information is used: the copy never
 #       applies scheduled or stochastic failures.  Successors without any
 #       feasible action are scored with the invalid-terminal reward (-2).
@@ -9290,7 +9290,7 @@ def _suite_method_specs(method_set: str, with_ablations: bool, with_specialists:
                 specs.append({"method": name, "label": name, "opts": opts, "role": "ablation"})
     if method_set in ("v3", "all"):
         specs += [
-            {"method": "full_v3", "label": "TL-FT-Pareto-DRLA", "opts": V3_FULL, "role": "proposed"},
+            {"method": "full_v3", "label": "FT-Pareto-DRLA", "opts": V3_FULL, "role": "proposed"},
             {"method": "no_tl_v3", "label": "No-TL", "opts": V3_FULL, "role": "no_tl"},
             {
                 "method": "fixed_weight_uniform_v3",
@@ -9668,10 +9668,10 @@ SUITE_METHOD_ORDER = [
     "fixed_weight_uniform_v3_la",
 ] + [f"specialist_v3_{i}" for i in range(1, 9)]
 SUITE_METHOD_LABEL = {
-    "full_v3": "TL-FT-Pareto-DRLA",
+    "full_v3": "FT-Pareto-DRLA",
     "no_tl_v3": "No-TL",
     "fixed_weight_uniform_v3": "Fixed-weight DQN (uniform)",
-    "full_v3_adapt": "TL-FT-Pareto-DRLA + rapid specialisation",
+    "full_v3_adapt": "FT-Pareto-DRLA + rapid specialisation",
     "v3_no_lookahead": "w/o lookahead",
     "v3_plus_guided_exploration": "+ guided exploration",
     "v3_no_relabel_envelope": "w/o relabel+envelope",

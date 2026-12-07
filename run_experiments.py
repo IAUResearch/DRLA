@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Run the TL-FT-Pareto-DRLA experiment suite.
+"""Run the FT-Pareto-DRLA experiment suite.
 
 Examples
 --------
@@ -55,7 +55,7 @@ def _split_seeds(seeds, which):
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="TL-FT-Pareto-DRLA experiment suite",
+        description="FT-Pareto-DRLA experiment suite",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )

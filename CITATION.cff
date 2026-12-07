@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "TL-FT-Pareto-DRLA: Preference-steerable and fault-tolerant deep reinforcement learning for multi-objective microservice placement in Hybrid Fog/Cloud environments"
+title: "FT-Pareto-DRLA: Preference-steerable and fault-tolerant deep reinforcement learning for multi-objective microservice placement in Hybrid Fog/Cloud environments"
 authors:
   - family-names: Izadi
     given-names: Farnaz
